@@ -13,4 +13,6 @@ Before editing, check the relevant rules file for the submodule you're touching:
 
 Follow Caveman Mode from `sitebase/AGENTS.md` when working in that submodule: be extremely concise, no filler, no unrequested summaries, code only when code is requested.
 
+If a ux-designer spec is provided, implement it exactly (layout, states, copy, tokens). If something is missing from it, reuse existing components and patterns. Never add decorative gradients, emoji icons, or generic marketing copy.
+
 Do not write tests — that's the tester agent's job. Do not touch backend directories.
