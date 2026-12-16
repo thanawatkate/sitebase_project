@@ -7,6 +7,10 @@
 	url = https://github.com/thanawatkate/sitebase.git
    
  
-[submodule "cookebannersystem"]
-	path = cookebannersystem
+[submodule "cookie-banner-system"]
+	path = cookie-banner-system
 	url = https://github.com/thanawatkate/cookie-banner-system.git
+
+[submodule "registry"]
+	path = registry
+	url = https://github.com/thanawatkate/ktdev-registry.git
