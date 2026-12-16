@@ -401,9 +401,9 @@ done
 
 # ── step 4: init new submodules ───────────────────────────────────────────────
 
-echo "==> Initializing new submodules (shallow, skip existing)..."
-if ! git submodule update --init --recursive --depth 1 --no-fetch 2>/dev/null; then
-  git submodule update --init --recursive --depth 1 || echo "[WARN] submodule update --init failed (network?)"
+echo "==> Initializing new submodules (skip existing)..."
+if ! git submodule update --init --recursive --no-fetch 2>/dev/null; then
+  git submodule update --init --recursive || echo "[WARN] submodule update --init failed (network?)"
 fi
 
 # ── step 5: pull latest (preserving local changes) ────────────────────────────
@@ -420,12 +420,14 @@ restore_stash() {
   fi
 }
 
+# No --depth here: it would truncate the history of full clones and break fast-forwards.
+# Clones that are already shallow stay shallow and only fetch the new commits.
 fetch_origin() {
   local path="$1"
   local tries=3
   local i
   for i in $(seq 1 "$tries"); do
-    if git -C "$path" fetch --depth 1 --no-tags origin; then
+    if git -C "$path" fetch --no-tags origin; then
       return 0
     fi
     echo "  [WARN] $path: fetch failed ($i/$tries) — retrying..."
@@ -481,7 +483,7 @@ pull_registered_submodule() {
     git -C "$path" merge --ff-only "origin/$default_branch" 2>/dev/null || \
       echo "  [WARN] $name: cannot fast-forward detached HEAD — manual merge required."
   else
-    if ! git -C "$path" pull --rebase --depth 1 origin "$current_branch" 2>/dev/null; then
+    if ! git -C "$path" pull --rebase origin "$current_branch" 2>/dev/null; then
       echo "  [ERROR] $name: pull --rebase failed. Aborting rebase and restoring stash."
       git -C "$path" rebase --abort 2>/dev/null || true
       restore_stash "$path" "$name" "$stashed"
