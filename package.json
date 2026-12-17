@@ -2,5 +2,9 @@
   "name": "sitebases_project",
   "private": true,
   "version": "1.0.0",
-  "description": "Container repository for sitebase, cookebannersystem, and aihubproject submodules"
+  "description": "Container repository for sitebase, cookebannersystem, and aihubproject submodules",
+  "scripts": {
+    "ci:local": "git -c \"alias.ci-local=!bash scripts/ci-local.sh\" ci-local",
+    "hooks:install": "git -c \"alias.ci-local=!bash scripts/ci-local.sh\" ci-local --install-hooks"
+  }
 }

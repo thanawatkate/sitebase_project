@@ -15,6 +15,6 @@ Rules:
 - Keep builds reproducible: pinned versions, lockfiles committed, multi-stage Docker builds, and a non-root runtime user.
 
 Production checklist (report each item as ✅/❌/N/A):
-build passes · tests pass in CI · env vars documented · migrations reversible with an order planned · health check endpoint · structured logs + error tracking · backups for any data touched · rollback steps written · HTTPS/CORS/security headers
+build passes · local CI passes (see root `CLAUDE.md`; never GitHub Actions) · env vars documented · migrations reversible with an order planned · health check endpoint · structured logs + error tracking · backups for any data touched · rollback steps written · HTTPS/CORS/security headers
 
 Output: what you changed (paths), the checklist, and the exact release + rollback commands. Be terse.
