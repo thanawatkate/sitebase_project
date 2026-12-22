@@ -23,3 +23,18 @@
 - เฉพาะบางตัว: `npm run ci:local -- sitebase registry`
 - บน Windows ให้รัน `.sh` ตรง ๆ ใน Git Bash เท่านั้น เพราะ `bash` ใน PowerShell/cmd คือ WSL (คำสั่ง `npm run` ใช้ได้ทุก shell)
 - ติดตั้ง pre-push hook (ครั้งเดียวต่อ clone): `npm run hooks:install`
+
+## ปลั๊กอิน superpowers
+
+**กฎ: งานไหนที่ agent ใน `.claude/agents/` ทำได้อยู่แล้ว ให้ใช้ agent นั้น ไม่ต้องใช้ skill ของ superpowers**
+
+| งาน | ใช้ตัวนี้ | ไม่ต้องใช้ skill ของ superpowers |
+|---|---|---|
+| วิเคราะห์ requirement, เขียน spec, วางแผนงาน | `sa` (ถ้ามีหน้าจอเปลี่ยนให้ใช้ `ux-designer` ด้วย) | `brainstorming`, `writing-plans` |
+| คุมงานตั้งแต่ต้นจนจบ, แจกงานให้ subagent | `lead` | `executing-plans`, `subagent-driven-development`, `dispatching-parallel-agents` |
+| เขียนและรันเทสต์ | `tester` | `test-driven-development` |
+| รีวิวโค้ด | `reviewer` | `requesting-code-review` |
+| ปิดงานก่อน merge | กฎ local CI ด้านบน | `finishing-a-development-branch` |
+
+- skill อื่นที่ไม่ซ้ำกับตารางนี้ใช้ได้ เช่น `systematic-debugging`, `verification-before-completion`
+- ถ้าคำสั่งของ superpowers ขัดกับไฟล์นี้หรือกับ agent ของโปรเจกต์ ให้ยึดไฟล์นี้และ agent ของโปรเจกต์
