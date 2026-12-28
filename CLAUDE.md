@@ -13,7 +13,7 @@
 | Submodule | คำสั่ง (รันในโฟลเดอร์นั้น) | ต้องเปิด Docker | กฎอยู่ที่ |
 |---|---|---|---|
 | `aihubproject` | `npm run ci:local` | ไม่ | `CLAUDE.md` |
-| `cookie-banner-system` | `bash scripts/ci-local.sh` | ไม่ | `PROJECT_RULES.md` |
+| `cookebannersystem` | `bash scripts/ci-local.sh` | ไม่ | `PROJECT_RULES.md` |
 | `registry` | `npm run ci:local` | ใช่ | `CLAUDE.md` |
 | `sitebase` | `npm run ci:local:e2e` | ใช่ | `RULES_SOURCE.md` |
 

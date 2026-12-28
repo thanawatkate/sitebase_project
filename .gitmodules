@@ -5,10 +5,9 @@
 [submodule "sitebase"]
 	path = sitebase
 	url = https://github.com/thanawatkate/sitebase.git
-   
- 
-[submodule "cookie-banner-system"]
-	path = cookie-banner-system
+
+[submodule "cookebannersystem"]
+	path = cookebannersystem
 	url = https://github.com/thanawatkate/cookie-banner-system.git
 
 [submodule "registry"]
